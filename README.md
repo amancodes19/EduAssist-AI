@@ -1,44 +1,289 @@
-# EduAssist AI
+<div align="center">
 
-EduAssist AI is a Streamlit student-support application with secure local accounts, Groq-powered study tools, PDF summaries, study planning, and saved chat history.
+# 🎓 EduAssist AI
+### AI-Powered Student Support System
 
-## Features
+<img src="https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge&logo=python">
+<img src="https://img.shields.io/badge/Streamlit-Deployed-red?style=for-the-badge&logo=streamlit">
+<img src="https://img.shields.io/badge/Groq-LLM-green?style=for-the-badge">
+<img src="https://img.shields.io/badge/LangChain-AI-orange?style=for-the-badge">
+<img src="https://img.shields.io/badge/Status-Live-success?style=for-the-badge">
 
-- Bcrypt-hashed login and signup with duplicate-user protection
-- Ask AI with recent saved chat context
-- Notes generator with in-memory PDF download
-- Quiz generator
-- Text-based PDF summarizer (10 MB maximum; uploads are never written to disk)
-- Study planner
-- Persistent chat history for the current SQLite database
+### 🚀 AI Assistant built for Students using Groq + LangChain + Streamlit
 
-## Local setup
+🌐 **Live Demo:** https://eduassist-ai-kvishuzqlw3xcwukixsdfy.streamlit.app/
 
-1. Create and activate a Python 3.12 virtual environment.
-2. Run `pip install -r requirements.txt`.
-3. Copy `.env.example` to `.env` and add a Groq API key.
-4. Start the application with `streamlit run app.py`.
+📂 **GitHub Repository:** https://github.com/amancodes19/EduAssist-AI
 
-`database/student.db` is created automatically on first start. Set `EDUASSIST_DB_PATH` to use another writable SQLite location.
+---
 
-## Streamlit Cloud deployment
+</div>
 
-1. Push this repository without `.env` or database files.
-2. In **App settings → Secrets**, add:
+# 📖 About the Project
 
-   ```toml
-   GROQ_API_KEY = "your-groq-api-key"
-   # Optional model override:
-   # GROQ_MODEL = "llama-3.3-70b-versatile"
-   ```
+EduAssist AI is an AI-powered Student Support System developed during the **GEN AI Batch 7 Internship**.
 
-3. Deploy with `app.py` as the entrypoint. `runtime.txt` selects Python 3.12.
+The application helps students study smarter by providing multiple AI-powered academic tools in one place. Instead of searching different websites for notes, quizzes, summaries, and study plans, students can access everything from a single application.
 
-Streamlit Cloud permits SQLite writes while an app instance is running, but its local filesystem is ephemeral. Accounts and chat history reset when the instance is rebuilt or restarted; use a persistent external database for durable multi-instance production data.
+The project is built using **Python**, **Streamlit**, **Groq API**, and **LangChain**, making it fast, interactive, and easy to use.
 
-## Security notes
+---
 
-- Passwords are hashed with bcrypt; plaintext passwords are never stored.
-- Database queries are parameterized.
-- Groq failures are rendered as safe, actionable messages without exposing API keys.
-- Keep `.env` and database backups out of source control.
+# ✨ Features
+
+## 🤖 AI Chat Assistant
+- Ask academic questions
+- Instant AI responses
+- Conversation history
+- Student-friendly explanations
+
+---
+
+## 📝 AI Notes Generator
+
+Generate well-structured notes on any topic.
+
+Features:
+
+- Detailed explanations
+- Easy language
+- Exam-oriented content
+- Quick revision notes
+
+---
+
+## ❓ Quiz Generator
+
+Generate quizzes automatically.
+
+Includes:
+
+- Multiple Choice Questions
+- Theory Questions
+- Practice Questions
+- Self Assessment
+
+---
+
+## 📄 PDF Summarizer
+
+Upload study PDFs and receive:
+
+- Short summaries
+- Important concepts
+- Quick revision notes
+- Easy-to-understand explanations
+
+---
+
+## 📅 AI Study Planner
+
+Create personalized study plans based on:
+
+- Subject
+- Goals
+- Available study hours
+- Exam date
+
+---
+
+## 💬 Chat History
+
+The application stores previous AI conversations so students can review their learning anytime.
+
+---
+
+# 🛠️ Tech Stack
+
+| Category | Technology |
+|-----------|------------|
+| Programming Language | Python |
+| Frontend | Streamlit |
+| AI Model | Llama-3.3-70B-Versatile |
+| LLM Provider | Groq API |
+| Framework | LangChain |
+| Database | SQLite |
+| Authentication | bcrypt |
+| PDF Processing | PyPDF2 |
+| Environment Variables | python-dotenv |
+| Version Control | Git & GitHub |
+
+---
+
+# 📂 Project Structure
+
+```
+EduAssist-AI/
+│
+├── utils/
+│   ├── auth.py
+│   ├── chatbot.py
+│   ├── database.py
+│   ├── pdf_export.py
+│   ├── pdf_reader.py
+│   ├── prompts.py
+│   ├── quiz_generator.py
+│   ├── study_planner.py
+│
+├── database/
+│   └── student.db
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+├── .env.example
+└── .gitignore
+```
+
+---
+
+# ⚙️ Installation
+
+## Clone the repository
+
+```bash
+git clone https://github.com/amancodes19/EduAssist-AI.git
+```
+
+---
+
+## Move into project
+
+```bash
+cd EduAssist-AI
+```
+
+---
+
+## Create Virtual Environment
+
+Windows
+
+```bash
+python -m venv venv
+```
+
+Activate
+
+```bash
+venv\Scripts\activate
+```
+
+---
+
+## Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Create a .env file
+
+```env
+GROQ_API_KEY=YOUR_GROQ_API_KEY
+```
+
+---
+
+## Run the application
+
+```bash
+streamlit run app.py
+```
+
+---
+
+# 📸 Application Modules
+
+✅ Login & Registration
+
+✅ AI Chatbot
+
+✅ Notes Generator
+
+✅ Quiz Generator
+
+✅ PDF Summarizer
+
+✅ Study Planner
+
+✅ Chat History
+
+---
+
+# 🌍 Live Demo
+
+### Click below to use the application
+
+https://eduassist-ai-kvishuzqlw3xcwukixsdfy.streamlit.app/
+
+---
+
+# 💻 GitHub Repository
+
+https://github.com/amancodes19/EduAssist-AI
+
+---
+
+# 🚀 Future Enhancements
+
+- Voice Assistant
+- Dark/Light Theme
+- AI Flashcards
+- Attendance Tracker
+- Student Dashboard
+- Performance Analytics
+- Multi-language Support
+- Cloud Database Integration
+- Mobile Responsive UI
+
+---
+
+# 👨‍💻 Developer
+
+## Aman Gupta
+
+**College:** SRMCEM Lucknow
+
+**Program:** GEN AI Batch 7 Internship
+
+GitHub:
+https://github.com/amancodes19
+
+---
+
+# ⭐ Support
+
+If you found this project useful,
+
+⭐ Star the repository
+
+🍴 Fork the repository
+
+📢 Share it with others
+
+---
+
+# 🙏 Acknowledgements
+
+- Groq API
+- LangChain
+- Streamlit
+- Python
+- SQLite
+- GEN AI Batch 7 Internship
+
+---
+
+<div align="center">
+
+## 🎓 EduAssist AI
+
+### Learn Smarter • Study Faster • Achieve More 🚀
+
+Made with ❤️ using Python, Groq, LangChain & Streamlit
+
+</div>
