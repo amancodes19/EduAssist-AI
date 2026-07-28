@@ -1,38 +1,17 @@
-import os
-from groq import Groq
-from dotenv import load_dotenv
+"""Notes-generation feature."""
 
-load_dotenv()
+from __future__ import annotations
 
-client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
-)
+from utils.ai import text_request
 
-def generate_notes(topic):
 
-    prompt = f"""
-Create easy study notes on:
-
-{topic}
-
-Use headings.
-Use bullet points.
-Simple English.
-"""
-
-    try:
-
-        response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ]
-        )
-
-        return response.choices[0].message.content
-
-    except Exception as e:
-        return f"Error: {e}"
+def generate_notes(topic: str) -> str:
+    topic = topic.strip()
+    if not topic:
+        raise ValueError("Please enter a topic.")
+    return text_request(
+        "Create easy-to-study notes about the following topic. Use Markdown headings, "
+        "short bullet points, a brief example where helpful, and simple English.\n\n"
+        f"Topic: {topic[:500]}",
+        max_tokens=1_500,
+    )

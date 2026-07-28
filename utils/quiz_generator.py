@@ -1,36 +1,18 @@
-import os
-from groq import Groq
-from dotenv import load_dotenv
+"""Quiz-generation feature."""
 
-load_dotenv()
+from __future__ import annotations
 
-client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
-)
+from utils.ai import text_request
 
-def generate_quiz(topic):
 
-    prompt = f"""
-Generate 5 MCQs on:
-
-{topic}
-
-Show answer after each question.
-"""
-
-    try:
-
-        response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ]
-        )
-
-        return response.choices[0].message.content
-
-    except Exception as e:
-        return f"Error: {e}"
+def generate_quiz(topic: str) -> str:
+    topic = topic.strip()
+    if not topic:
+        raise ValueError("Please enter a quiz topic.")
+    return text_request(
+        "Create exactly five multiple-choice questions about the topic below. Number each "
+        "question, provide options A–D, then include a separate answer key with brief "
+        "explanations. Use Markdown.\n\n"
+        f"Topic: {topic[:500]}",
+        max_tokens=1_500,
+    )
