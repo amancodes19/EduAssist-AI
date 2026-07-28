@@ -8,7 +8,7 @@ DB_NAME = os.path.join(BASE_DIR, "database", "student.db")
 
 def register_user(username, password):
     conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
+    cursor = conn.cursor()git
 
     hashed_password = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
 
